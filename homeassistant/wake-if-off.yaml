@@ -1,0 +1,24 @@
+alias: PC Boot - wake if off
+triggers:
+  # Run when either Boot button is pressed
+  - trigger: state
+    entity_id:
+      - button.pc_boot_boot_windows
+      - button.pc_boot_boot_linux
+    # Ignore changes caused by HA going offline or coming back
+    not_from: unavailable
+    not_to:
+      - unavailable
+      - unknown
+conditions:
+  # Only wake the PC if it reports Off
+  - condition: state
+    entity_id: sensor.pc_boot_running_os
+    # Quoted, or YAML reads Off as false
+    state: "Off"
+actions:
+  # Set this to your own Wake-on-LAN button
+  - action: button.press
+    target:
+      entity_id: button.your_pc_wol
+mode: single

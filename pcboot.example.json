@@ -1,0 +1,6 @@
+{
+  "_comment": "Set your broker's IP and port, and your Linux boot entry name (run efibootmgr to see it)",
+  "broker": "192.168.1.10",
+  "port": 1883,
+  "linux_entry": "Fedora"
+}

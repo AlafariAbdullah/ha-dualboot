@@ -1,0 +1,18 @@
+[Unit]
+Description=PC boot switcher
+# Ask for the network to be brought online
+Wants=network-online.target
+# Don't start until that has been attempted
+After=network-online.target
+
+[Service]
+# -u: unbuffered output, so logs appear immediately
+ExecStart=/opt/pcboot/venv/bin/python -u /opt/pcboot/pcboot.py
+# Bring the script back if it ever stops
+Restart=always
+# Wait 5 seconds before restarting it
+RestartSec=5
+
+[Install]
+# Start at normal boot (no login needed)
+WantedBy=multi-user.target
