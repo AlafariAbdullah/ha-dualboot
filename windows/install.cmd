@@ -10,17 +10,17 @@ if errorlevel 1 (
 
 
 rem Set this to your python.exe (find it with: where python)
-set "PY=C:\Path\to\your\python.exe"
+rem set "PY=C:\Path\to\your\python.exe"
 
-rem Auto find python.exe is yet to be tested
-rem rem Find python.exe automatically
-rem set "PY="
-rem for /f "delims=" %%P in ('py -3 -c "import sys; print(sys.executable)"') do set "PY=%%P"
-rem if not defined PY (
-rem     echo Error: Python was not found.
-rem     pause
-rem    exit /b 1
-rem )
+Auto find python.exe is yet to be tested
+rem Find python.exe automatically
+set "PY="
+for /f "delims=" %%P in ('py -3 -c "import sys; print(sys.executable)"') do set "PY=%%P"
+if not defined PY (
+    echo Error: Python was not found.
+    pause
+    exit /b 1
+)
 
 rem Stop if the Python path is wrong
 if not exist "%PY%" (
